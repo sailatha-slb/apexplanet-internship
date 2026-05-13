@@ -30,18 +30,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html>
 <head>
     <title>Edit Post</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h2>Edit Post</h2>
-    <form method="POST" action="">
-        <label>Title:</label><br>
-        <input type="text" name="title" 
-        value="<?php echo $post['title']; ?>" required><br><br>
-        <label>Content:</label><br>
-        <textarea name="content" rows="5" cols="40" 
-        required><?php echo $post['content']; ?></textarea><br><br>
-        <button type="submit">Update Post</button>
-    </form>
-    <a href="index.php">Back to Posts</a>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-dark text-white text-center">
+                        <h4>Edit Post</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="">
+                            <div class="mb-3">
+                                <label>Title</label>
+                                <input type="text" name="title" class="form-control" 
+                                value="<?php echo $post['title']; ?>" required>
+                            </div>
+                            <div class="mb-3">
+                                <label>Content</label>
+                                <textarea name="content" class="form-control" 
+                                rows="5" required><?php echo $post['content']; ?></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100">Update Post</button>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a href="index.php">Back to Posts</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
